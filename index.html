@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slap-O-Matic 9000 - Interactive Stress Reliever</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for Tear Particle Effects & Splash Layer -->
+  <canvas id="effects-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo-text">SLAP-O-MATIC <span class="neon-text">9000</span></h1>
+      <p class="subtitle">Release your stress one slap at a time!</p>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left Column: Controls & Stats -->
+      <aside class="control-panel">
+        <div class="panel-section stats-card">
+          <h2><span class="icon">📊</span> STATS</h2>
+          <div class="stat-row">
+            <span class="stat-label">Total Slaps:</span>
+            <span id="stat-total-slaps" class="stat-value">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Slap Speed:</span>
+            <span class="stat-value"><span id="stat-slap-speed">0.0</span>/s</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Crying Intensity:</span>
+            <span class="stat-value"><span id="stat-cry-intensity">0</span>%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="cry-intensity-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="panel-section meter-card">
+          <h2><span class="icon">⚡</span> LAST SLAP POWER</h2>
+          <div class="power-meter-wrapper">
+            <div id="power-indicator" class="power-indicator">0%</div>
+            <div class="power-bar-bg">
+              <div id="power-bar" class="power-bar" style="width: 0%"></div>
+            </div>
+            <span id="power-grade" class="power-grade">N/A</span>
+          </div>
+        </div>
+
+        <div class="panel-section settings-card">
+          <h2><span class="icon">⚙️</span> CONFIG</h2>
+          
+          <div class="setting-item">
+            <label for="slap-type">Slap Sound Type:</label>
+            <select id="slap-type" class="styled-select">
+              <option value="classic">Classic Wet Slap</option>
+              <option value="heavy">Heavy Thud Smack</option>
+              <option value="crack">Whip Crack Slap</option>
+              <option value="funny">Squeaky Toy Slap</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label for="volume-slider">Slap Volume:</label>
+            <div class="slider-wrapper">
+              <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+              <span id="volume-value">70%</span>
+            </div>
+          </div>
+
+          <button id="btn-reset" class="btn btn-secondary">Reset Data</button>
+        </div>
+      </aside>
+
+      <!-- Center Arena: Interactive Face Target -->
+      <main class="arena-panel">
+        <div class="face-stage" id="face-stage">
+          <div class="face-wrapper" id="face-wrapper">
+            <!-- Custom interactive hit target -->
+            <img src="face.jpg" alt="Victim Face" id="victim-face" class="victim-face-img" draggable="false">
+            
+            <!-- Red slap mark layer -->
+            <div id="slap-overlay" class="slap-overlay"></div>
+            
+            <!-- Eye coordinates triggers (for tears origin reference) -->
+            <div class="eye left-eye" id="eye-left"></div>
+            <div class="eye right-eye" id="eye-right"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Column: Achievements & Titles -->
+      <aside class="achievements-panel">
+        <div class="panel-section achievements-card">
+          <h2><span class="icon">🏆</span> ACHIEVEMENTS</h2>
+          <div class="achievements-list" id="achievements-list">
+            <!-- Achievements dynamically loaded by JS -->
+            <div class="achievement-item locked" id="ach-1">
+              <div class="ach-icon">👋</div>
+              <div class="ach-info">
+                <span class="ach-title">First Contact</span>
+                <span class="ach-desc">Slap the face for the first time.</span>
+              </div>
+            </div>
+            <div class="achievement-item locked" id="ach-2">
+              <div class="ach-icon">💥</div>
+              <div class="ach-info">
+                <span class="ach-title">Heavy Hitter</span>
+                <span class="ach-desc">Hit with a slap power of 90% or more.</span>
+              </div>
+            </div>
+            <div class="achievement-item locked" id="ach-3">
+              <div class="ach-icon">😭</div>
+              <div class="ach-info">
+                <span class="ach-title">Cry Me A River</span>
+                <span class="ach-desc">Reach 100% crying intensity.</span>
+              </div>
+            </div>
+            <div class="achievement-item locked" id="ach-4">
+              <div class="ach-icon">⚡</div>
+              <div class="ach-info">
+                <span class="ach-title">Speed Demon</span>
+                <span class="ach-desc">Slap at least 5 times in one second.</span>
+              </div>
+            </div>
+            <div class="achievement-item locked" id="ach-5">
+              <div class="ach-icon">👑</div>
+              <div class="ach-info">
+                <span class="ach-title">Slap Overlord</span>
+                <span class="ach-desc">Reach 500 total slaps.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section title-card">
+          <h2><span class="icon">🏷️</span> YOUR TITLE</h2>
+          <div class="rank-container">
+            <span id="rank-badge" class="rank-badge">Pacifist</span>
+            <p id="rank-next" class="rank-next">1 slap to unlock next rank</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Slap overlay hand cursor element -->
+    <div id="slap-hand" class="slap-hand-cursor">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%">
+        <path d="M12 2A2 2 0 0 0 10 4v6.27l-.6-.6a2.025 2.025 0 0 0-2.83 0 2 2 0 0 0 0 2.83l2.83 2.83c1.78 1.78 2.6 4.67 2.6 7.67h8v-9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v-3a2 2 0 0 0-2-2 2 2 0 0 0-2-2 2 2 0 0 0-2-2z"/>
+      </svg>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>Move mouse to guide the hand. Click/tap rapidly to slap and watch them cry!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

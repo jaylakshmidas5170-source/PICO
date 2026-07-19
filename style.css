@@ -1,0 +1,590 @@
+/* Modern CSS variables and reset */
+:root {
+  --bg-primary: #0a0b10;
+  --bg-secondary: #121420;
+  --bg-card: rgba(22, 26, 43, 0.8);
+  --border-color: rgba(99, 102, 241, 0.2);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  --accent-cyan: #06b6d4;
+  --accent-pink: #f43f5e;
+  --accent-purple: #8b5cf6;
+  --accent-yellow: #f59e0b;
+  --accent-green: #10b981;
+  
+  --shadow-neon-blue: 0 0 15px rgba(6, 182, 212, 0.4);
+  --shadow-neon-pink: 0 0 15px rgba(244, 63, 94, 0.4);
+  --shadow-neon-purple: 0 0 15px rgba(139, 92, 246, 0.4);
+  
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.15) 0px, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Background Canvas Layer */
+#effects-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* App Container and Layout */
+.app-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex-grow: 1;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.neon-text {
+  color: var(--accent-pink);
+  text-shadow: var(--shadow-neon-pink);
+  position: relative;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* Layout Grid */
+.main-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* Responsive Grid adjustment */
+@media (max-width: 1100px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .arena-panel {
+    order: -1;
+  }
+}
+
+/* Panel Sections & Glassmorphic Cards */
+.panel-section {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.panel-section:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.panel-section h2 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  font-size: 1.2rem;
+}
+
+/* Stats Styling */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--accent-cyan);
+  text-shadow: var(--shadow-neon-blue);
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-neon-blue);
+}
+
+/* Last Slap Power Meter */
+.power-meter-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.power-indicator {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-yellow);
+}
+
+.power-bar-bg {
+  width: 100%;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.power-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-yellow), var(--accent-pink));
+  border-radius: 8px;
+  width: 0%;
+  transition: width 0.1s ease-out;
+}
+
+.power-grade {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+/* Config & Controls */
+.setting-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.setting-item label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.styled-select {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.styled-select:focus {
+  border-color: var(--accent-purple);
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+input[type="range"] {
+  flex-grow: 1;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+#volume-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  width: 45px;
+  text-align: right;
+}
+
+.btn {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: var(--accent-pink);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(244, 63, 94, 0.1);
+  box-shadow: var(--shadow-neon-pink);
+}
+
+/* Arena Panel & Face Stage */
+.arena-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 480px;
+}
+
+.face-stage {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.face-wrapper {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 24px;
+  border: 3px solid var(--accent-cyan);
+  box-shadow: var(--shadow-neon-blue);
+  overflow: hidden;
+  cursor: none; /* Hide real cursor */
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out, border-color 0.2s, box-shadow 0.2s;
+}
+
+.face-wrapper.hurt {
+  border-color: var(--accent-pink);
+  box-shadow: var(--shadow-neon-pink);
+}
+
+.victim-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.1s;
+}
+
+/* Slap Red Highlight Overlay */
+.slap-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(244, 63, 94, 0);
+  pointer-events: none;
+  z-index: 2;
+  transition: background-color 0.05s;
+}
+
+.slap-overlay.active {
+  background-color: rgba(244, 63, 94, 0.35);
+}
+
+/* Eye references (hidden overlay anchors for tears origin) */
+.eye {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: rgba(0, 191, 255, 0); /* Invisible anchors */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.left-eye {
+  top: 48%;
+  left: 40%;
+}
+
+.right-eye {
+  top: 48%;
+  left: 57%;
+}
+
+/* Slap hand custom cursor */
+.slap-hand-cursor {
+  position: fixed;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 1000;
+  transform: translate(-35px, -35px) rotate(-15deg);
+  display: none; /* Only show in arena when hovering */
+  transition: transform 0.05s ease-out;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.slap-hand-cursor svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--text-primary);
+}
+
+/* Hand slapping animation state classes */
+.slap-hand-cursor.slap-left {
+  transform: translate(-35px, -35px) rotate(-45deg) scale(0.9);
+}
+
+.slap-hand-cursor.slap-right {
+  transform: translate(-35px, -35px) rotate(45deg) scale(0.9);
+}
+
+/* Custom Cursor Visibility Trigger */
+.face-stage:hover ~ .slap-hand-cursor,
+.face-stage:hover .slap-hand-cursor {
+  display: block;
+}
+
+.face-stage:hover {
+  cursor: none;
+}
+
+/* Achievements List */
+.achievements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.achievements-list::-webkit-scrollbar {
+  width: 4px;
+}
+.achievements-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+}
+
+.achievement-item.locked {
+  filter: grayscale(1) opacity(0.4);
+}
+
+.achievement-item.unlocked {
+  filter: none;
+  opacity: 1;
+  background-color: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+  animation: neon-pulse-green 2s infinite alternate;
+}
+
+.ach-icon {
+  font-size: 1.5rem;
+}
+
+.ach-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ach-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.ach-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Rank / Title Display */
+.rank-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.rank-badge {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+  text-shadow: var(--shadow-neon-purple);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rank-next {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Comic Impact Speech Bubbles */
+.comic-impact {
+  position: absolute;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent-yellow);
+  color: #000;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  border-radius: 8px;
+  border: 3px solid #000;
+  z-index: 10;
+  transform: rotate(-10deg) scale(0);
+  pointer-events: none;
+  box-shadow: 5px 5px 0px rgba(0,0,0,1);
+  animation: pop-impact 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Footer info */
+.app-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+
+/* Screen shake */
+@keyframes shake-screen {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-4px, -2px) rotate(-0.5deg); }
+  20% { transform: translate(3px, 2px) rotate(1deg); }
+  30% { transform: translate(-2px, 3px) rotate(-1deg); }
+  40% { transform: translate(2px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-3px, 1px) rotate(-0.5deg); }
+  60% { transform: translate(3px, 2px) rotate(1deg); }
+  70% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+  80% { transform: translate(2px, 1px) rotate(0.5deg); }
+  90% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+}
+
+.shake-animation {
+  animation: shake-screen 0.25s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Face Slap Rotations */
+.slap-tilt-left {
+  animation: tilt-l 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.slap-tilt-right {
+  animation: tilt-r 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes tilt-l {
+  0% { transform: rotate3d(0, 0, 0, 0deg) scale(1); }
+  15% { transform: rotate3d(0, 1, 0, -25deg) rotateZ(-12deg) scale(0.92) skewX(5deg); }
+  100% { transform: rotate3d(0, 0, 0, 0deg) scale(1); }
+}
+
+@keyframes tilt-r {
+  0% { transform: rotate3d(0, 0, 0, 0deg) scale(1); }
+  15% { transform: rotate3d(0, 1, 0, 25deg) rotateZ(12deg) scale(0.92) skewX(-5deg); }
+  100% { transform: rotate3d(0, 0, 0, 0deg) scale(1); }
+}
+
+/* Comic Impact Pop */
+@keyframes pop-impact {
+  0% { transform: translate(var(--dx), var(--dy)) scale(0) rotate(-15deg); opacity: 0; }
+  50% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(10deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(-5deg); opacity: 0; }
+}
+
+/* Pulse animation for achievements */
+@keyframes neon-pulse-green {
+  from {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.1), inset 0 0 2px rgba(16, 185, 129, 0.1);
+  }
+  to {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.4), inset 0 0 6px rgba(16, 185, 129, 0.2);
+  }
+}
